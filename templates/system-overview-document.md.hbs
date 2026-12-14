@@ -1,0 +1,75 @@
+---
+title: "System Overview Document"
+date: "{{meta.date}}"
+author: "{{meta.author}}"
+status: "{{meta.status}}"
+version: "{{meta.version}}"
+---
+
+# System Overview Document
+
+{{#if meta.description}}
+> {{meta.description}}
+{{/if}}
+
+| Property | Value |
+|----------|-------|
+| Date | {{meta.date}} |
+| Author | {{meta.author}} |
+| Status | {{meta.status}} |
+| Version | {{meta.version}} |
+| Metamodel | C4 Model |
+
+---
+
+## 1. System Context
+
+Who uses the system and what other systems does it interact with.
+
+{{#if views.systemContext.diagram}}
+![System Context Diagram]({{views.systemContext.diagram}})
+{{/if}}
+
+### People & Systems
+
+| Element | Type | Description | Uses |
+|---------|------|-------------|------|
+{{#each systemContext}}
+| {{this.label}} | {{this.type}} | {{this.description}} | {{this.uses}} |
+{{/each}}
+
+---
+
+## 2. Container Architecture
+
+Major technical building blocks and their communication.
+
+{{#if views.containers.diagram}}
+![Container Diagram]({{views.containers.diagram}})
+{{/if}}
+
+### Containers
+
+| Container | Technology | System | Description | Uses |
+|-----------|------------|--------|-------------|------|
+{{#each containers}}
+| {{this.label}} | {{this.technology}} | {{this.system}} | {{this.description}} | {{this.uses}} |
+{{/each}}
+
+---
+
+## 3. Deployment Topology
+
+How containers are mapped to infrastructure.
+
+{{#if views.deployment.diagram}}
+![Deployment Diagram]({{views.deployment.diagram}})
+{{/if}}
+
+### Deployment Mapping
+
+| Container | Deployed On | Environment |
+|-----------|-------------|-------------|
+{{#each deployment}}
+| {{this.containerLabel}} | {{this.nodeLabel}} | {{this.environment}} |
+{{/each}}

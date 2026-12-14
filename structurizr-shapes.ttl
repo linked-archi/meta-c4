@@ -1,0 +1,202 @@
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix cc:      <http://creativecommons.org/ns#> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix bibo:    <http://purl.org/ontology/bibo/> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+
+@prefix arch:        <https://meta.linked.archi/core#> .
+@prefix c4:          <https://meta.linked.archi/c4/onto#> .
+@prefix structurizr: <https://meta.linked.archi/c4/structurizr#> .
+@prefix :            <https://meta.linked.archi/c4/structurizr-shapes#> .
+
+#################################################################
+# Ontology Declaration
+#################################################################
+
+<https://meta.linked.archi/c4/structurizr-shapes#>
+    rdf:type                      owl:Ontology ;
+    owl:imports                   <https://meta.linked.archi/c4/structurizr#>,
+                                  <https://meta.linked.archi/c4/shapes#> ;
+    cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
+    dcterms:rights                '''This document is not the official C4 model documentation and is not endorsed by Simon Brown; the cc:license above covers the Linked.Archi modelling work only.'''@en ;
+    vann:preferredNamespaceUri    "https://meta.linked.archi/c4/structurizr-shapes#" ;
+    vann:preferredNamespacePrefix "structsh" ;
+    dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
+    dcterms:title                      "Linked.Archi Structurizr SHACL Shapes"@en ;
+    dcterms:description                '''SHACL shapes for validating Structurizr deployment model data, as
+ArchiMate's relationship shapes do: the pairs the Deployment relationship relates, and the targets each
+element type's direct triples may reach. Imports c4-shapes for base C4 model validation, whose Using shape
+covers the deployment and infrastructure nodes too.'''@en ;
+    dcterms:created               "2019-03-17"^^xsd:date ;
+    dcterms:modified              "2026-10-10"^^xsd:date ;
+    dcterms:publisher                  "Linked.Archi"@en,
+                                  <https://linked.archi> ;
+    bibo:status                   "draft" ;
+    owl:versionIRI                <https://meta.linked.archi/c4/structurizr-shapes/0.1.0#> ;
+    owl:versionInfo               "0.1.0"@en ;
+.
+
+#################################################################
+# Structurizr Deployment Shapes
+#################################################################
+
+# ── Deployment (qualified) — 1 valid pair ──
+:DeploymentShape
+    a              sh:NodeShape ;
+    sh:targetClass structurizr:Deployment ;
+    sh:or (
+        [ sh:and (
+            [ sh:property [ sh:path arch:source ; sh:class c4:Container ] ]
+            [ sh:property [ sh:path arch:target ; sh:class structurizr:DeploymentNode ] ]
+        ) ]
+    ) ;
+    sh:message "Deployment relationship has an invalid source/target combination: it runs from a C4 Container to a Structurizr DeploymentNode."@en ;
+.
+
+# ════════════════════════════════════════════════════════════════════
+# Unqualified shapes — one per source element class
+# Validates direct triples (e.g., ex:A structurizr:deployedOn ex:B)
+# against the same pairs as the qualified shapes: the deployment and
+# infrastructure nodes' c4:uses, and every element's deployedOn. The C4
+# elements' own c4:uses is c4-shapes'.
+# ════════════════════════════════════════════════════════════════════
+
+:DeploymentNodeUnqualifiedShape
+    a              sh:NodeShape ;
+    sh:targetClass structurizr:DeploymentNode ;
+    sh:property [
+        sh:path c4:uses ;
+        sh:message "DeploymentNode cannot use {$value} — permitted targets: Person, SoftwareSystem, Container, Component, DeploymentNode, InfrastructureNode."@en ;
+        sh:or (
+                [ sh:class c4:Person ]
+                [ sh:class c4:SoftwareSystem ]
+                [ sh:class c4:Container ]
+                [ sh:class c4:Component ]
+                [ sh:class structurizr:DeploymentNode ]
+                [ sh:class structurizr:InfrastructureNode ]
+        ) ;
+    ] ;
+    sh:property [
+        sh:path c4:hasContainer ;
+        sh:maxCount 0 ;
+        sh:message "DeploymentNode cannot have container containment to anything — the C4 model permits it from a SoftwareSystem only."@en ;
+    ] ;
+    sh:property [
+        sh:path c4:hasComponent ;
+        sh:maxCount 0 ;
+        sh:message "DeploymentNode cannot have component containment to anything — the C4 model permits it from a Container only."@en ;
+    ] ;
+    sh:property [
+        sh:path structurizr:deployedOn ;
+        sh:maxCount 0 ;
+        sh:message "DeploymentNode cannot have deployment to anything — Structurizr permits it from a Container only."@en ;
+    ] ;
+.
+
+:InfrastructureNodeUnqualifiedShape
+    a              sh:NodeShape ;
+    sh:targetClass structurizr:InfrastructureNode ;
+    sh:property [
+        sh:path c4:uses ;
+        sh:message "InfrastructureNode cannot use {$value} — permitted targets: Person, SoftwareSystem, Container, Component, DeploymentNode, InfrastructureNode."@en ;
+        sh:or (
+                [ sh:class c4:Person ]
+                [ sh:class c4:SoftwareSystem ]
+                [ sh:class c4:Container ]
+                [ sh:class c4:Component ]
+                [ sh:class structurizr:DeploymentNode ]
+                [ sh:class structurizr:InfrastructureNode ]
+        ) ;
+    ] ;
+    sh:property [
+        sh:path c4:hasContainer ;
+        sh:maxCount 0 ;
+        sh:message "InfrastructureNode cannot have container containment to anything — the C4 model permits it from a SoftwareSystem only."@en ;
+    ] ;
+    sh:property [
+        sh:path c4:hasComponent ;
+        sh:maxCount 0 ;
+        sh:message "InfrastructureNode cannot have component containment to anything — the C4 model permits it from a Container only."@en ;
+    ] ;
+    sh:property [
+        sh:path structurizr:deployedOn ;
+        sh:maxCount 0 ;
+        sh:message "InfrastructureNode cannot have deployment to anything — Structurizr permits it from a Container only."@en ;
+    ] ;
+.
+
+:PersonUnqualifiedShape
+    a              sh:NodeShape ;
+    sh:targetClass c4:Person ;
+    sh:property [
+        sh:path structurizr:deployedOn ;
+        sh:maxCount 0 ;
+        sh:message "Person cannot have deployment to anything — Structurizr permits it from a Container only."@en ;
+    ] ;
+.
+
+:SoftwareSystemUnqualifiedShape
+    a              sh:NodeShape ;
+    sh:targetClass c4:SoftwareSystem ;
+    sh:property [
+        sh:path structurizr:deployedOn ;
+        sh:maxCount 0 ;
+        sh:message "SoftwareSystem cannot have deployment to anything — Structurizr permits it from a Container only."@en ;
+    ] ;
+.
+
+:ContainerUnqualifiedShape
+    a              sh:NodeShape ;
+    sh:targetClass c4:Container ;
+    sh:property [
+        sh:path structurizr:deployedOn ;
+        sh:message "Container cannot have deployment to {$value} — permitted targets: DeploymentNode."@en ;
+        sh:or (
+                [ sh:class structurizr:DeploymentNode ]
+        ) ;
+    ] ;
+.
+
+:ComponentUnqualifiedShape
+    a              sh:NodeShape ;
+    sh:targetClass c4:Component ;
+    sh:property [
+        sh:path structurizr:deployedOn ;
+        sh:maxCount 0 ;
+        sh:message "Component cannot have deployment to anything — Structurizr permits it from a Container only."@en ;
+    ] ;
+.
+
+#################################################################
+# Element instance requirements — the authoritative Structurizr naming rule
+#
+# core-shapes carries no label shape; naming policy is owned by each metamodel.
+# See DD-24 in doc/guide/design-decisions.md.
+#
+# structurizr:DeploymentNode and structurizr:InfrastructureNode are the
+# Structurizr classes aligned to arch:Element. They name the infrastructure
+# they stand for, so a label is required.
+#
+# Targets Structurizr classes, never arch:Element, so the rule cannot leak onto
+# other notations in a merged graph.
+#################################################################
+
+:StructurizrElementLabelShape
+    a              sh:NodeShape ;
+    rdfs:comment   '''Requires a language-tagged skos:prefLabel on every Structurizr deployment
+element: deployment nodes and infrastructure nodes.'''@en ;
+    sh:targetClass structurizr:DeploymentNode ,
+                   structurizr:InfrastructureNode ;
+    sh:property [
+        sh:path     skos:prefLabel ;
+        sh:minCount 1 ;
+        sh:datatype rdf:langString ;
+        sh:message  '''Every Structurizr deployment element must have at least one
+skos:prefLabel, and it must be language-tagged (rdf:langString), e.g. "eu-west-1"@en.'''@en ;
+    ] ;
+.

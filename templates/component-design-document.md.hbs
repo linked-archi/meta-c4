@@ -1,0 +1,75 @@
+---
+title: "Component Design Document"
+date: "{{meta.date}}"
+author: "{{meta.author}}"
+status: "{{meta.status}}"
+version: "{{meta.version}}"
+---
+
+# Component Design Document
+
+{{#if meta.description}}
+> {{meta.description}}
+{{/if}}
+
+| Property | Value |
+|----------|-------|
+| Date | {{meta.date}} |
+| Author | {{meta.author}} |
+| Status | {{meta.status}} |
+| Version | {{meta.version}} |
+| Metamodel | C4 Model |
+
+---
+
+## 1. Container Context
+
+The container within its system context.
+
+{{#if views.containerContext.diagram}}
+![Container Context]({{views.containerContext.diagram}})
+{{/if}}
+
+### Containers & Systems
+
+| Element | Type | Technology | Description |
+|---------|------|------------|-------------|
+{{#each containerContext}}
+| {{this.label}} | {{this.type}} | {{this.technology}} | {{this.description}} |
+{{/each}}
+
+---
+
+## 2. Component Structure
+
+Internal components and their relationships.
+
+{{#if views.components.diagram}}
+![Component Diagram]({{views.components.diagram}})
+{{/if}}
+
+### Components
+
+| Component | Technology | Container | Description | Uses |
+|-----------|------------|-----------|-------------|------|
+{{#each components}}
+| {{this.label}} | {{this.technology}} | {{this.container}} | {{this.description}} | {{this.uses}} |
+{{/each}}
+
+---
+
+## 3. Dynamic Behavior
+
+Runtime interactions for key use cases.
+
+{{#if views.dynamicBehavior.diagram}}
+![Dynamic Diagram]({{views.dynamicBehavior.diagram}})
+{{/if}}
+
+### Interactions
+
+| From | To | Description |
+|------|----|-------------|
+{{#each dynamicBehavior}}
+| {{this.sourceLabel}} | {{this.targetLabel}} | {{this.description}} |
+{{/each}}

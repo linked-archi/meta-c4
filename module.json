@@ -1,0 +1,62 @@
+{
+  "id": "meta-c4",
+  "requires": [
+    "meta-core"
+  ],
+  "assets": [
+    {
+      "file": "c4-deliverable-templates.ttl",
+      "namespace": "https://meta.linked.archi/c4/deliverable-templates#"
+    },
+    {
+      "file": "c4-metamodel.ttl",
+      "namespace": "https://meta.linked.archi/c4/metamodel#"
+    },
+    {
+      "file": "c4-notation.ttl",
+      "namespace": "https://meta.linked.archi/c4/notation#"
+    },
+    {
+      "file": "c4-onto.ttl",
+      "namespace": "https://meta.linked.archi/c4/onto#"
+    },
+    {
+      "file": "c4-presentation-contexts.ttl",
+      "namespace": "https://meta.linked.archi/c4/presentation-contexts#"
+    },
+    {
+      "file": "c4-reference-data.ttl",
+      "namespace": "https://meta.linked.archi/c4/reference-data#"
+    },
+    {
+      "file": "c4-shapes.ttl",
+      "namespace": "https://meta.linked.archi/c4/shapes#"
+    },
+    {
+      "file": "c4-tax.ttl",
+      "namespace": "https://meta.linked.archi/c4/tax#"
+    },
+    {
+      "file": "c4-viewpoints.ttl",
+      "namespace": "https://meta.linked.archi/c4/viewpoints#"
+    },
+    {
+      "file": "structurizr-onto.ttl",
+      "namespace": "https://meta.linked.archi/c4/structurizr#"
+    },
+    {
+      "file": "structurizr-shapes.ttl",
+      "namespace": "https://meta.linked.archi/c4/structurizr-shapes#"
+    }
+  ],
+  "staticAssets": [
+    {
+      "directory": "icons",
+      "mount": "/c4/icons/"
+    }
+  ],
+  "files": [
+    "templates/component-design-document.md.hbs",
+    "templates/system-overview-document.md.hbs"
+  ]
+}

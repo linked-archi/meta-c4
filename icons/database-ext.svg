@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" width="160" height="110">
+    <!-- Cylinder body (external database) -->
+    <path d="M 1 20 C 1 30 40 35 80 35 C 120 35 159 30 159 20 V 90 C 159 100 120 105 80 105 C 40 105 1 100 1 90 Z" fill="#999999"/>
+    <!-- Cylinder body stroke -->
+    <path d="M 1 20 C 1 30 40 35 80 35 C 120 35 159 30 159 20 V 90 C 159 100 120 105 80 105 C 40 105 1 100 1 90 Z" fill="none" stroke="#8B8B8B" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Top ellipse -->
+    <ellipse cx="80" cy="20" rx="79" ry="15" fill="#999999" stroke="#8B8B8B" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="200" height="150">
+    <!-- Deployment Node -->
+    <rect x="2" y="2" width="196" height="146" rx="8" ry="8" fill="none" stroke="#888888" stroke-width="2"/>
+    <!-- Dashed inner area -->
+    <rect x="10" y="42" width="180" height="98" fill="none" stroke="#CCCCCC" stroke-width="1" stroke-dasharray="4,2" rx="4" ry="4"/>
+</svg>

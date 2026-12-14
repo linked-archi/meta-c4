@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80" width="160" height="80">
+    <!-- Infrastructure Node -->
+    <rect x="2" y="2" width="156" height="76" rx="8" ry="8" fill="none" stroke="#888888" stroke-width="2"/>
+    <!-- Cloud/gear glyph (top-right) -->
+    <g transform="translate(134, 8)">
+        <circle cx="8" cy="8" r="7" fill="none" stroke="#888888" stroke-width="1.5"/>
+        <path d="M5,8 L11,8 M8,5 L8,11 M6,6 L10,10 M10,6 L6,10" stroke="#888888" stroke-width="1" fill="none"/>
+    </g>
+</svg>

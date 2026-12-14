@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" width="160" height="110">
+    <!-- Window (desktop application) -->
+    <!-- Outer frame -->
+    <rect x="2" y="2" width="156" height="106" rx="3" ry="3" fill="none" stroke="#9A9A9A" stroke-width="2"/>
+    <!-- Title bar divider -->
+    <line x1="2" y1="20" x2="158" y2="20" stroke="#9A9A9A" stroke-width="1.5"/>
+    <!-- Window controls -->
+    <circle cx="12" cy="11" r="3" fill="none" stroke="#9A9A9A" stroke-width="1.5"/>
+    <circle cx="22" cy="11" r="3" fill="none" stroke="#9A9A9A" stroke-width="1.5"/>
+    <circle cx="32" cy="11" r="3" fill="none" stroke="#9A9A9A" stroke-width="1.5"/>
+</svg>

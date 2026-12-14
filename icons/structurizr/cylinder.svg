@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120">
+    <!-- Cylinder (database) -->
+    <path d="M 2 22 C 2 32 40 38 80 38 C 120 38 158 32 158 22 V 98 C 158 108 120 114 80 114 C 40 114 2 108 2 98 Z" fill="none" stroke="#9A9A9A" stroke-width="2"/>
+    <ellipse cx="80" cy="22" rx="78" ry="16" fill="none" stroke="#9A9A9A" stroke-width="2"/>
+</svg>

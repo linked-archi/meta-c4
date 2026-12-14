@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+    <!-- Person shape: rounded rectangle body with circular head -->
+    <!-- Head -->
+    <circle cx="60" cy="20" r="18" fill="#08427B" stroke="#073B6F" stroke-width="1.5"/>
+    <!-- Body: rounded rectangle -->
+    <rect x="1" y="42" width="118" height="77" rx="18" ry="18" fill="#08427B" stroke="#073B6F" stroke-width="1.5"/>
+</svg>

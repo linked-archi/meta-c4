@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" width="160" height="110">
+    <!-- Phone outer frame -->
+    <rect x="1" y="1" width="158" height="108" rx="6" ry="6" fill="#3C7FC0" stroke="#3C7FC0" stroke-width="1"/>
+    <!-- Home button circle -->
+    <circle cx="80" cy="7" r="3" fill="#438DD5"/>
+    <!-- Screen (inner container area) -->
+    <rect x="10" y="14" width="140" height="90" rx="2" ry="2" fill="#438DD5" stroke="#3C7FC0" stroke-width="1"/>
+</svg>

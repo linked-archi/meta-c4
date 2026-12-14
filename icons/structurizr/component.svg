@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" width="160" height="110">
+    <!-- Component (UML-style with side tabs) -->
+    <!-- Main body -->
+    <rect x="20" y="2" width="138" height="106" fill="none" stroke="#9A9A9A" stroke-width="2"/>
+    <!-- Top tab -->
+    <rect x="8" y="22" width="24" height="14" fill="none" stroke="#9A9A9A" stroke-width="2"/>
+    <!-- Bottom tab -->
+    <rect x="8" y="50" width="24" height="14" fill="none" stroke="#9A9A9A" stroke-width="2"/>
+</svg>
