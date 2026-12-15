@@ -1,0 +1,208 @@
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix bibo:    <http://purl.org/ontology/bibo/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix cc:      <http://creativecommons.org/ns#> .
+
+@prefix arch:    <https://meta.linked.archi/core#> .
+@prefix :        <https://meta.linked.archi/c4#> .
+
+#################################################################
+# Ontology Declaration
+#################################################################
+
+<https://meta.linked.archi/c4#>
+    rdf:type                      owl:Ontology ;
+    owl:imports                   <https://meta.linked.archi/core#> ;
+    cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
+    vann:preferredNamespaceUri    "https://meta.linked.archi/c4#" ;
+    vann:preferredNamespacePrefix "c4" ;
+    dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
+    dc:title                      "Linked.Archi C4/Structurizr Metamodel Ontology"@en ;
+    dc:description                '''An RDF/OWL ontology for C4 model and Structurizr elements and
+relationships, extending the Linked.Archi core ontology.'''@en ;
+    dcterms:created               "2025-01-01"^^xsd:date ;
+    dcterms:modified              "2026-04-12"^^xsd:date ;
+    dc:publisher                  "Linked.Archi"@en,
+                                  <https://linked.archi> ;
+    bibo:status                   "draft" ;
+    owl:versionIRI                <https://meta.linked.archi/c4/0.2.0#> ;
+    owl:versionInfo               "0.2.0"@en ;
+    rdfs:seeAlso                  <https://c4model.com/> ;
+    skos:historyNote              '''0.2.0: Modernized to Linked.Archi conventions. Removed reference to
+arch:Relationship. Added three-declaration qualified relationship pattern. Replaced
+rdfs:domain/rdfs:range with arch:domainIncludes/arch:rangeIncludes. Added @en language tags.
+Added full ontology header metadata.'''@en ;
+.
+
+#################################################################
+# Element Classes
+#################################################################
+
+:Person
+    a               owl:Class ;
+    rdfs:subClassOf arch:Element ;
+    skos:prefLabel  "Person"@en ;
+    skos:definition "A person who uses the software system (user, actor, etc.)."@en ;
+.
+
+:SoftwareSystem
+    a               owl:Class ;
+    rdfs:subClassOf arch:Element ;
+    skos:prefLabel  "Software System"@en ;
+    skos:definition "A software system in the C4 model."@en ;
+.
+
+:Container
+    a               owl:Class ;
+    rdfs:subClassOf arch:Element ;
+    skos:prefLabel  "Container"@en ;
+    skos:definition "A container (application, service, database, etc.) within a software system."@en ;
+.
+
+:Component
+    a               owl:Class ;
+    rdfs:subClassOf arch:Element ;
+    skos:prefLabel  "Component"@en ;
+    skos:definition "A component (code-level module or class) within a container."@en ;
+.
+
+:DeploymentNode
+    a               owl:Class ;
+    rdfs:subClassOf arch:Element ;
+    skos:prefLabel  "Deployment Node"@en ;
+    skos:definition "A physical or virtual infrastructure element (e.g., server, device, VM, cloud instance)."@en ;
+.
+
+:InfrastructureNode
+    a               owl:Class ;
+    rdfs:subClassOf :DeploymentNode ;
+    skos:prefLabel  "Infrastructure Node"@en ;
+    skos:definition "A specific infrastructure node (database server, load balancer, etc.)."@en ;
+.
+
+
+#################################################################
+# Relationship Types — Uses
+#################################################################
+
+:uses
+    a                    owl:ObjectProperty ;
+    skos:prefLabel       "Uses"@en ;
+    skos:definition      "Indicates that one element uses or interacts with another."@en ;
+    arch:domainIncludes  arch:Element ;
+    arch:rangeIncludes   arch:Element ;
+.
+
+:Using
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :uses ;
+    skos:prefLabel       "Using"@en ;
+    skos:definition      "A using relationship indicates that one element uses or interacts with another."@en ;
+    arch:domainIncludes  arch:Element ;
+    arch:rangeIncludes   arch:Element ;
+.
+
+:qualifiedUses
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Using ;
+    arch:unqualifiedForm :uses ;
+.
+
+#################################################################
+# Relationship Types — Containment
+#################################################################
+
+:hasContainer
+    a                    owl:ObjectProperty ;
+    skos:prefLabel       "Has Container"@en ;
+    skos:definition      "A software system contains containers."@en ;
+    arch:domainIncludes  :SoftwareSystem ;
+    arch:rangeIncludes   :Container ;
+.
+
+:ContainerContainment
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :hasContainer ;
+    skos:prefLabel       "Container Containment"@en ;
+    skos:definition      "A containment relationship from a software system to a container."@en ;
+    arch:domainIncludes  :SoftwareSystem ;
+    arch:rangeIncludes   :Container ;
+.
+
+:qualifiedHasContainer
+    a                    owl:ObjectProperty ;
+    rdfs:range           :ContainerContainment ;
+    arch:unqualifiedForm :hasContainer ;
+.
+
+:hasComponent
+    a                    owl:ObjectProperty ;
+    skos:prefLabel       "Has Component"@en ;
+    skos:definition      "A container contains components."@en ;
+    arch:domainIncludes  :Container ;
+    arch:rangeIncludes   :Component ;
+.
+
+:ComponentContainment
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :hasComponent ;
+    skos:prefLabel       "Component Containment"@en ;
+    skos:definition      "A containment relationship from a container to a component."@en ;
+    arch:domainIncludes  :Container ;
+    arch:rangeIncludes   :Component ;
+.
+
+:qualifiedHasComponent
+    a                    owl:ObjectProperty ;
+    rdfs:range           :ComponentContainment ;
+    arch:unqualifiedForm :hasComponent ;
+.
+
+#################################################################
+# Relationship Types — Deployment
+#################################################################
+
+:deployedOn
+    a                    owl:ObjectProperty ;
+    skos:prefLabel       "Deployed On"@en ;
+    skos:definition      "A container is deployed on a deployment node."@en ;
+    arch:domainIncludes  :Container ;
+    arch:rangeIncludes   :DeploymentNode ;
+.
+
+:Deployment
+    a                    owl:Class ;
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm :deployedOn ;
+    skos:prefLabel       "Deployment"@en ;
+    skos:definition      "A deployment relationship from a container to a deployment node."@en ;
+    arch:domainIncludes  :Container ;
+    arch:rangeIncludes   :DeploymentNode ;
+.
+
+:qualifiedDeployedOn
+    a                    owl:ObjectProperty ;
+    rdfs:range           :Deployment ;
+    arch:unqualifiedForm :deployedOn ;
+.
+
+#################################################################
+# Attribute Properties
+#################################################################
+
+:technology
+    a               owl:DatatypeProperty ;
+    skos:prefLabel  "Technology"@en ;
+    skos:definition "Technology stack used by the container."@en ;
+    arch:domainIncludes :Container ;
+    rdfs:range      xsd:string ;
+.
