@@ -18,7 +18,14 @@
     },
     {
       "file": "c4-onto.ttl",
-      "namespace": "https://meta.linked.archi/c4/onto#"
+      "namespace": "https://meta.linked.archi/c4/onto#",
+      "previousVersions": [
+        {
+          "version": "0.2.0",
+          "file": "versions/0.2.0/c4-onto.ttl",
+          "namespace": "https://meta.linked.archi/c4#"
+        }
+      ]
     },
     {
       "file": "c4-presentation-contexts.ttl",
